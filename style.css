@@ -1,0 +1,94 @@
+
+*{
+    margin: 0px;
+    padding: 0px;
+}
+
+body{
+    top: 0;
+    height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+main{
+    background-size: 100vw 120vh;
+    height: 120vh;
+    width: 100vw;
+    background-image: url('./assets/background.jpg');
+}
+
+#background{
+    height: 120vh;
+    width: 100vw;
+    animation-name: ScaleBackground;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+    animation-duration: 2s;
+    position: absolute;
+    border-radius: 51% 49% 100% 0% / 99% 100% 0% 1%;
+    clip-path: inset(150px 130px 80px 130px);
+}
+
+#music{
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    background-image: url('./assets/music2.png'),url('./assets/music.png');
+    background-size: 50px 50px, 60px 60px;
+    background-position: center;
+    z-index: 99;
+    float: right;
+    margin-right: 100px;
+    margin-top: 20px;
+}
+
+#woodenframe{
+    height: 50vh;
+    width: 20vw;
+    position: absolute;
+    left: 65vw;
+    top: 10vh;
+    animation-name: RotateBoard;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#startbutton{
+    height: 30vh;
+    width: 10vw;
+    position: absolute;
+    left: 70vw;
+    top: 25vh;
+    animation-name: Translate;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+#startbutton:hover{
+    scale: 1.07;
+}
+
+@keyframes ScaleBackground {
+    100%{
+        transform: scaleY(1.03);
+    }
+}
+
+@keyframes Translate{
+    100%{
+        transform: translateX(5px)
+    }
+}
+@keyframes RotateBoard {
+    33%{
+        transform: rotateX(20deg);
+    }
+    33%{
+        transform: rotateX(0deg);
+    }
+    33%{
+        transform: rotateX(-20deg)
+    }
+}

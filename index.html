@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake And Ladder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <embed src="./audio/Music.mp3" loop="true" autostart="true" hidden="true"></embed>
+    
+    <main id="main">
+        <img id="background" src="./assets/background.jpg" alt="">
+        <img src="./assets/woodenframe.png" alt="" id="woodenframe">
+        <a href="./s&l/index.html" ><img src="./assets/startbutton.png" alt="" id="startbutton"></a>
+    </main>
+
+    <script>
+
+        const button = document.querySelector(".button");
+        const start= document.getElementById('start');
+        button.classList.add("animate");
+        setTimeout(()=>{
+            const animatedpaage = document.querySelector("#animatedpage").style.opacity=0;
+        },3000)
+
+    </script>
+</body>
+</html>

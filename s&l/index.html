@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake and Ladder Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="./JQuery.js"></script>
+
+    <!-- ---------------- google fonts ---------------- -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <!-- winning Page -->
+    <article id="winningpage">
+        <div id="winner"></div>
+        <img src="./assets/crowd.png" id="crowd" alt="">
+        <img src="./assets/goldenpodum2.png" id="podium" alt="">
+        <img id="medal" src="./assets/medal2.png" alt="">
+        <img src="./assets/trophy.png" id="trophy" alt="">
+        <img src="./assets/playagain.png" id="playagain" alt="">
+        <div id="play">PLAY</div>
+        <!-- background -->
+        <img src="./assets/light.png" class="light" id="light" alt="">
+        <img src="./assets/light.png" class="light" id="light2" alt="">
+        <img src="./assets/light.png" class="light" id="light3" alt="">
+        <img src="./assets/light.png" class="light" id="light4" alt="">
+        <img src="./assets/light.png" class="light" id="light5" alt="">
+        <img src="./assets/light.png" class="light" id="light6" alt="">
+        <img src="./assets/light.png" class="light" id="light7" alt="">
+        <img src="./assets/light.png" class="light" id="light8" alt="">
+        <img src="./assets/light.png" class="light" id="light9" alt="">
+        <img src="./assets/light.png" class="light" id="light10" alt="">
+        <img src="./assets/light.png" class="light" id="light11" alt="">
+        <img src="./assets/light.png" class="light" id="light12" alt="">
+        <img src="./assets/light.png" class="light" id="light13" alt="">
+        <img src="./assets/light.png" class="light" id="light14" alt="">
+        <img src="./assets/light.png" class="light" id="light15" alt="">
+        <img src="./assets/light.png" class="light" id="light16" alt="">
+        <img src="./assets/light.png" class="light" id="light17" alt="">
+        <img src="./assets/light.png" class="light" id="light18" alt="">
+        <img src="./assets/light.png" class="light" id="light19" alt="">
+        <img src="./assets/light.png" class="light" id="light20" alt="">
+        <img src="./assets/light.png" class="light" id="light21" alt="">
+        <img src="./assets/light.png" class="light" id="light23" alt="">
+        <img src="./assets/light.png" class="light" id="light23" alt="">
+
+    </article>
+
+    <div style="display: flex;align-items:center;justify-content: center"><img src="./assets/back.png" style="position: absolute;height: 400px; top:-120px;" alt=""></div>
+<main>
+
+    <div id="container">
+        <img id="activepawn" src="./assets/player1.png" alt="">
+        <img  id="activepawn2" src="./assets/player2.png" alt="">
+    </div>
+
+    <!-- ------------------- side container ------------------ -->
+    
+    <div id="sideContainer">
+        <div id="icons">
+            <div id="music"></div>
+            <a href="../index.html"><div id="home"></div></a>
+            <h1 id="status"></h1>
+        </div>
+
+        <div>
+            <div id='players'>
+                <article>
+                    <figure><img id="pawn" src="./assets/player1.png" alt=""></figure>
+                    <figcaption id="p1">Player 1</figcaption>
+                </article>
+                <article>
+                    <figure><img  id="pawn2" src="./assets/player2.png" alt=""></figure>
+                    <figcaption id="p2">Player 2</figcaption>
+                </article>   
+            </div>
+            <img src="./assets/startbutton.png" id="start"></img>
+            <button id="dicebtn" disabled>Roll Dice</button>
+            <div id="dice"></div>
+
+            <div id=turn>
+                <button id="player1" class="player" >Player 1</button> 
+                <button id="player2" class="player" >Player 2</button>
+            </div>
+        </div>
+    </div>
+</main>
+    <script src="app.js"></script>
+</body>
+</html>

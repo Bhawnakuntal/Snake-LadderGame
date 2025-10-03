@@ -1,0 +1,678 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+
+body{
+    background-image:url('./assets/back3.jpg');
+    background-size: 90vw 90vh;
+    
+    /* background-repeat: no-repeat; */
+}
+body::-webkit-scrollbar {
+    display: none;
+}
+body>h1{
+    color: white;
+    margin: 50px;
+    text-align: center;
+    text-transform: capitalize;
+}
+main{
+    display: flex;
+    position: absolute;
+    width: 92vw;
+    height: fit-content;
+    justify-content: space-evenly;
+    margin-top: 170px;
+}
+#container{
+    /* margin-right: 100px; */
+    display:grid;
+    grid-template-columns: repeat(10,1fr);
+    align-items: center;
+    justify-content: center;
+    gap: 0px;
+    width: 45vw;
+    height: 45vw;
+    margin: auto;
+    border: 10px solid black;
+    background-image: url('./assets/snake&LadderBoard.png');
+    background-size: 45vw 45vw;
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    box-shadow: 3px 3px 70px white;
+
+}
+#container>div{
+    height: 100%;
+    width: 100% ;
+    /* border: 2px solid brown; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(3, 3, 30);
+    font-size: 1.5vw;
+    text-shadow: 1px 1px rgb(164, 212, 19);
+    font-weight: bold;
+}
+p{
+    z-index: 99;
+    color: blue;
+    /* font-weight: bolder; */
+    font-family: 'Russo One', sans-serif;
+}
+
+
+/* -----------------side container----------- */
+
+#sideContainer{
+    /* display:flex; */
+    text-align: center;
+    flex-direction: column;
+    width: 30vw;
+    height: 36vw;
+    padding-top: 25px;
+    justify-content: center;
+    background-image: url('./assets/b7.png'),url('./assets/pngwing.com.png');
+    background-size: 30vw 84vh;
+    animation-name: sidecontainer;
+    animation-duration: 600ms;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* --------------top icons---------- */
+#icons{
+    float: right;
+    
+    /* position: absolute;
+    top: 20px;
+    right: 10px; */
+}
+#icons > div,a{
+    height: 3.6vw;
+    width: 3.6vw;
+    border-radius: 50%;
+    background-image: url('./assets/music2.png'),url('./assets/brown.png');
+    background-size: 2.5vw 2.5vw, 3.6vw 3.6vw;
+    background-repeat: no-repeat;
+    background-position: center;
+    z-index: 99;
+    float: right;
+}
+#icons >a{
+    background-image: url('./assets/home.png'),url('./assets/brown.png');
+}
+#icons a:hover{
+    transform: scale(1.1);
+}
+
+#icons div:hover{
+    transform: scale(1.2);
+    cursor: pointer;
+}
+#status{
+    position: absolute;
+    left:0;
+    top: 20px;
+    color: aliceblue;
+    text-transform: uppercase;
+    font-size: 1.5vw;
+    font-weight: bolder;
+    text-align: center;
+    width: 75%;
+    height: 12%;
+}
+
+#status>span{
+    color: blue;
+    font-size: 2vw;    
+}
+
+/* -----------------side container rest part---------- */
+#sideContainer>div:nth-of-type(2){
+    text-align: center;
+    margin-top: 15%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    height: 90%; 
+    /* background-color: aqua; */
+}
+#players{
+    display: flex;
+    color: azure;
+    text-transform: capitalize;
+    padding: 10px;
+    border: 1px solid gray;
+    width: 60%;
+    height: 15%;
+    justify-content:center;
+    background-color: black;
+    border-radius: 10px;
+    box-shadow: 3px 3px 3px white inset;
+}
+#players article{
+    text-align: center;
+}
+#pawn{
+    height: 30%;
+    width: 30%;
+    rotate: 1.2 2 45deg;
+}
+
+#pawn2{
+    height: 30%;
+    width: 30%;
+    transform: rotateY(180deg);
+}
+
+#start{
+    width: 50%;
+    height: 25%;
+    border: 0px;
+    border-radius: 10px;
+    /* margin-bottom: 10px; */
+    cursor: pointer;
+    z-index: 999;
+}
+#start:hover{
+    scale: 1.07;
+}
+
+#dicebtn{
+    z-index: 999;
+    width: 35%;
+    height: 10%;
+    border-radius: 10px;
+    box-shadow: 0px 15px 50px rgb(8, 2, 31);
+    background-color: rgb(8, 2, 31) ;
+    color: white;
+    border: 2px solid rgb(8, 12, 31);
+    font-size: 1.5vw;
+    cursor: pointer;
+    text-align: center;
+    opacity: 0.6;;
+    margin-bottom: 7%;
+}
+#dice{
+    z-index: 999;
+    height: 15%;
+    width: 20%;
+    background-color: black ;
+    background-size: 100% 100%;
+    border-radius: 12px;
+    box-shadow: -4px -4px 10px inset black;
+    border: 2px solid black;
+    color: white;
+    font-size: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    opacity: 0.6;
+    margin-bottom: 7%;
+}
+#turn{
+    z-index: 999;
+    display: flex;
+    flex-direction: row;
+    width: 80%;
+    height: 10%;
+    /* background-color: aquamarine; */
+}
+.player{
+    width: 50%;
+    height: 100%;
+    border-radius: 10px;
+    /* margin-bottom: 20px; */
+    box-shadow: inset -4px -4px 10px rgb(1, 26, 5);
+    border: 2px solid rgb(1, 26, 5);
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 1vw;
+}
+#player1{
+    margin-right: 30px;
+}
+
+.active{
+    scale: 1.2;
+    color: white;
+    background-color: cadetblue;
+}
+
+/* ---------------moving pawn----------*/
+#container> #activepawn, #activepawn2{
+    height: 3.8vw;
+    width: 4vw;
+    rotate: 1.2 2 45deg;
+    position: absolute;
+    left: 3vw;
+    animation-duration: 1s;
+    animation-fill-mode: forwards;
+    z-index: 999;
+}
+#activepawn{
+    opacity: 0;
+    bottom: 5vw;
+}
+#activepawn2{
+    opacity: 0;
+    bottom: 1vw;
+}
+
+.coin1,.coin2{
+    height: 3.8vw;
+    width: 4vw;
+    position: absolute;
+    z-index: 999;
+    opacity: 1;
+
+}
+
+/* -------------winning page------------ */
+
+#winningpage{
+    background-image: url('./assets/graident.png'), url('./assets/winnerpage.webp');
+    background-size: 100vw 80vh;
+    position: absolute;
+    height: 123vh;
+    width: 100vw;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#winner{
+    display: flex;
+    z-index: 999;
+    font-size: 70px;
+    height: 250px;
+    width: 400px;
+    text-align: center;
+    padding: 5px;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-shadow: -3px 0px 2px rgba(255, 255, 255, 1),-6px -1px 0px rgba(255, 255, 255, 1),-4px -1px 0px rgba(255, 255, 255, 1),-10px -5px 0px rgba(112, 112, 112, 1),-14px -7px 0px rgba(41, 41, 41, 1);
+    position: absolute;
+    top:220px;
+    word-spacing: 5px;
+    animation-name: FlipT;
+    animation-duration: 6s;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-delay: 2s;
+    text-transform: uppercase;
+
+}
+
+#playagain{
+    position: absolute;
+    z-index: 997;
+    height: 150px;
+    left: 150px;
+    top: 200px;
+    width: 250px;
+    animation-name: podium,Translate;
+    animation-duration: 2s;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+#play{
+    position: absolute;
+    left: 200px;
+    top: 250px;
+    font-size: 50px;
+    z-index: 998;
+    color: white;
+    text-shadow: -1px -1px 0px white,-2px 0px 0px white,-4px -3px 0px red,-6px -5px 0px red;
+    cursor: pointer;
+    animation-name: podium,Translate;
+    animation-duration: 2s;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+#podium{
+    height: 230px;
+    width: 650px;
+    position: absolute;
+    top: 67vh;
+    z-index: 996;
+    animation-name: podium,Translate;
+    animation-duration: 6s;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+#crowd{
+    height: 500px;
+    width: 100%;
+    position: absolute;
+    bottom: 0px;
+    animation-name: Crowd;
+    animation-direction: alternate-reverse;
+    animation-duration: 5s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-delay: 1s;
+    z-index: 90;
+}
+
+#medal{
+    height: 80vh;
+    position: absolute;
+    top: 5vh;
+    z-index: 997;
+    animation-name: FlipT;
+    animation-duration: 6s;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-delay: 2s;
+}
+
+#trophy{
+    height: 270px;
+    width: 200px;
+    z-index: 998;
+    position: absolute;
+    top: 28vh;
+    margin-left: 10px;
+    animation-name: FlipT;
+    animation-duration: 6s;
+    animation-direction: alternate;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-delay: 2s;
+}
+
+/* --------------------- falling background ----------------- */
+
+/* ------------------------- lights ------------------------ */
+.light{
+    height: 12vw;
+    width: 12vw;
+    position: absolute;
+    top: 10px;
+    left:0px;
+    animation-name: pRotate,ptranslate;
+    animation-iteration-count: infinite;
+    animation-duration: 15s;
+    animation-direction:alternate,normal;
+    animation-timing-function: linear;
+    z-index: 89;
+}
+#light2{
+    height: 15vw;
+    width: 15vw;
+    left: 200px;
+    top: -200px;
+    animation-duration: 11s;
+    animation-timing-function: ease-out;
+}
+
+#light3{
+    height: 10vw;
+    width: 10vw;
+    left: 500px;
+    top: -60px;
+    animation-duration: 10s;
+    animation-timing-function: ease-in-out;
+}
+
+#light4{
+    height: 7vw;
+    width: 7vw;
+    left: 120px;
+    animation-duration: 13s;
+    animation-timing-function: ease;
+}
+
+#light5{
+    height: 7vw;
+    width: 7vw;
+    left: 440px;
+    animation-duration: 15s;
+    animation-timing-function: ease;
+}
+
+#light6{
+    height: 10vw;
+    width: 10vw;
+    left: 700px;
+    animation-duration: 10s;
+    animation-timing-function: linear;
+}
+
+#light7{
+    height: 6vw;
+    width: 6vw;
+    left: 900px;
+    top: -100px;
+    animation-duration: 15s;
+    animation-delay: 4s;
+    animation-timing-function: ease-in;
+}
+
+#light8{
+    height: 8vw;
+    width: 8vw;
+    left: 900px;
+    top: -60px;
+    animation-duration: 11s;
+    animation-timing-function: ease-in;
+}
+
+#light9{
+    height: 16vw;
+    width: 16vw;
+    left: 1000px;
+    top: -200px;
+    animation-duration: 20s;
+    animation-timing-function: ease-in-out;
+}
+
+#light10{
+    height: 17vw;
+    width: 17vw;
+    left: 1350px;
+    animation-duration: 18s;
+    transition-timing-function: cubic-bezier(0.955, 0.085, 0.665, 0.595); /* custom */
+}
+
+#light11{
+    height: 9vw;
+    width: 9vw;
+    left: 340px;
+    animation-duration: 7s;
+    transition-timing-function: cubic-bezier(1.000, 0.190, 0.580, 0.615); /* custom */
+}
+
+#light12{
+    height: 10vw;
+    width: 10vw;
+    left: 1100px;
+    animation-duration: 10s;
+    animation-timing-function: linear;
+}
+
+#light13{
+    height: 3vw;
+    width: 3vw;
+    left: 1400px;
+    top: -40px;
+    animation-duration: 6s;
+    transition-timing-function: cubic-bezier(1.000, 0.190, 0.580, 0.615); /* custom */
+}
+
+#light14{
+    height: 8vw;
+    width: 8vw;
+    left: 400px;
+    top: -40px;
+    animation-duration: 11s;
+    transition-timing-function: cubic-bezier(0.535, 0.460, 0.355, 1.000); /* custom */
+}
+
+#light15{
+    height: 11vw;
+    width: 11vw;
+    left: 1200px;
+    top: -200px;
+    animation-duration: 18s;
+    animation-timing-function: linear;
+}
+
+#light16{
+    height: 6vw;
+    width: 6vw;
+    left: 10px;
+    top: -40px;
+    animation-duration: 6s;
+    transition-timing-function: cubic-bezier(1.000, 0.190, 0.580, 0.615); /* custom */
+}
+#light17{
+    height: 12vw;
+    width: 12vw;
+    left: 1060px;
+    top: -200px;
+    animation-duration: 6s;
+    animation-delay: 4s;
+    transition-timing-function: cubic-bezier(1.000, 0.190, 0.580, 0.615); /* custom */
+}
+#light18{
+    height: 5vw;
+    width: 5vw;
+    left: 800px;
+    top: -100px;
+    animation-duration: 6s;
+    animation-delay: 1s;
+    transition-timing-function: cubic-bezier(1.000, 0.190, 0.580, 0.615); /* custom */
+}
+#light19{
+    height: 6vw;
+    width: 6vw;
+    left: 240px;
+    top: -80px;
+    animation-duration: 6s;
+    animation-delay: 3s;
+    transition-timing-function: cubic-bezier(1.000, -0.545, 0.665, 0.595); /* custom */
+}
+#light20{
+    height: 3vw;
+    width: 3vw;
+    left: 110px;
+    top: -40px;
+    animation-duration: 7s;
+    animation-delay: 2s;
+    transition-timing-function: cubic-bezier(1.000, 0.190, 0.580, 0.615); /* custom */
+}
+
+#light20{
+    height: 7vw;
+    width: 7vw;
+    left: 1303px;
+    top: -130px;
+    animation-duration: 7s;
+    animation-delay: 5s;
+    transition-timing-function: cubic-bezier(1.000, 0.190, 0.580, 0.615); /* custom */
+}
+
+#light21{
+    height: 9vw;
+    width: 9vw;
+    left: 1280px;
+    top: -130px;
+    animation-duration: 7s;
+    animation-delay: 1s;
+    transition-timing-function: ease-in-out; /* custom */
+}
+#light22{
+    height: 5vw;
+    width: 5vh;
+    left: 1373px;
+    top: -130px;
+    animation-duration: 7s;
+    animation-delay: 5s;
+    transition-timing-function: cubic-bezier(1.000, 0.190, 0.580, 0.615); /* custom */
+}
+#light23{
+    height: 8vw;
+    width: 8vw;
+    left: 963px;
+    top: -130px;
+    animation-duration: 7s;
+    animation-delay: 3s;
+    transition-timing-function: cubic-bezier(1.000, 0.190, 0.580, 0.615); /* custom */
+}
+
+/* ----------------- Animation ------------- */
+
+/* ------------------- falling background Animation ------------ */
+@keyframes pRotate {
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes ptranslate {
+    100%{
+        transform: translateY(120vh);
+    }
+}
+
+/* -------------------- flip ------------- */
+
+@keyframes FlipT {
+    100%{
+        transform: rotateY(180deg);
+    }
+}
+/* ----------- rest --------- */
+@keyframes translate100{
+    100%{
+        transform: translateX(100px);
+    }
+}
+
+@keyframes sidecontainer {
+    
+100%{
+    transform: translateY(5px);
+}
+    
+}
+@keyframes Crowd{
+    100%{
+        transform: translateY(40px) scaleX(1.07);
+    }
+}
+
+@keyframes podium{
+    33%{
+        transform: rotateX(20deg);
+    }
+    33%{
+        transform: rotateX(0deg);
+    }
+    33%{
+        transform: rotateX(-20deg)
+    }
+}
+@keyframes Translate{
+    100%{
+        transform: translateY(10px);
+    }
+}
